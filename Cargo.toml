@@ -35,7 +35,7 @@ features = ["std", "import", "synth_opl", "synth_sid"]
 [dependencies]
 # `xmrs` is pulled in without default features; the `std` feature (on by
 # default here) re-enables it below.
-xmrs = { version = "0.15.0", path = "../xmrs", default-features = false }
+xmrs = { version = "0.15.0", default-features = false }
 # `clap` defaults drop the `suggestions` feature (`-Did you mean
 # --foo?` typo correction) — it pulls in `strsim` for fuzzy
 # string match and costs ~12 KB in the final binary while
@@ -136,7 +136,7 @@ panic = "abort"
 # they need the payload — but only they do: with resolver v2 a dev-dependency
 # feature does not reach a plain `cargo build`, so the shipped player binary
 # stays free of third-party music. See `xmrs`'s `sid_songs` feature.
-xmrs = { path = "../xmrs", features = ["sid_songs"] }
+xmrs = { version = "0.15.0", features = ["sid_songs"] }
 # Serde round-trip harness for the DAW-generalization compatibility
 # contract (DAW_GENERALIZATION_RFC §0.3). Test-only; the library itself
 # stays serde-format-agnostic.
